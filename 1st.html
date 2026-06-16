@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Women Safety Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="navbar">
+    <li>
+    <a href="profile.html">
+        <i class="fa-solid fa-circle-user"></i> Profile
+    </a>
+</li>
+    <h2>🌸 Women Safety</h2>
+<ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="complaint.html">Complaint</a></li>
+    <li><a href="contact.java">Contact</a></li>
+</ul>
+</div>
+
+<section class="hero">
+    <h1>Your Safety, Our Priority</h1>
+    <p>Instant help. Smart protection. AI powered safety.</p>
+
+    <button class="sos-btn" onclick="callPolice()">🚨 SOS</button>
+</section>
+
+<section class="card-section">
+    <div class="card">
+        <h3>📍 Live Location</h3>
+        <p>Share your real-time location instantly.</p>
+    </div>
+
+    <div class="card">
+        <h3>🤖 AI Danger Detection</h3>
+        <p>Smart AI detects danger from messages.</p>
+    </div>
+
+    <div class="card">
+        <h3>📞 Emergency Contacts</h3>
+        
+        <p>Auto alert to family & police.</p>
+    </div>
+</section>
+
+<section class="ai-box">
+    <h2>AI Safety Message Check</h2>
+    <textarea id="msg" placeholder="Type your emergency message..."></textarea>
+    <button onclick="analyze()">Analyze</button>
+    <p id="result"></p>
+</section>
+
+<section class="emergency-contact">
+    <h2>📞 Emergency Contacts</h2>
+
+    <input type="text" id="name1" placeholder="Contact Name">
+    <input type="tel" id="phone1" placeholder="Phone Number">
+
+    <input type="text" id="name2" placeholder="Contact Name">
+    <input type="tel" id="phone2" placeholder="Phone Number">
+
+    <button onclick="saveContacts()">Save Contacts</button>
+
+    <div class="call-buttons">
+        <a href="tel:100">
+            <button>🚓 Call Police</button>
+        </a>
+
+        <a href="tel:112">
+            <button>🚨 Emergency 112</button>
+        </a>
+
+        <a href="tel:1091">
+            <button>👩 Women's Helpline</button>
+        </a>
+    </div>
+
+    <p id="saveMsg"></p>
+</section>
+
+<footer>
+    <p>© 2026 Women Safety System | Designed with ❤️</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Women Safety Portal - Secure Authentication</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+/* --- Core Styling & Reset --- */
+:root {
+    --primary: #e91e63;
+    --primary-dark: #c2185b;
+    --secondary: #673ab7;
+    --secondary-dark: #512da8;
+    --success: #2b9348;
+    --text-main: #2b2d42;
+    --text-muted: #6c757d;
+    --bg-gradient: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+    --card-shadow: 0 15px 35px rgba(233, 30, 99, 0.15), 0 5px 15px rgba(0, 0, 0, 0.08);
+    --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: var(--bg-gradient);
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+/* --- Main Card Container with Subtle Entrance Animation --- */
+.container {
+    width: 100%;
+    max-width: 450px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 40px 35px;
+    border-radius: 24px;
+    box-shadow: var(--card-shadow);
+    animation: cardEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    transition: var(--transition-smooth);
+}
+
+@keyframes cardEntrance {
+    from { opacity: 0; transform: translateY(40px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.container h2 {
+    text-align: center;
+    margin-bottom: 8px;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 28px;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* --- Interactive Flow Tabs --- */
+.tabs {
+    display: flex;
+    background: #f1f3f5;
+    padding: 6px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.tab {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text-muted);
+    cursor: pointer;
+    z-index: 2;
+    transition: var(--transition-smooth);
+}
+
+.tab.active {
+    color: white;
+}
+
+.tab-indicator {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    height: calc(100% - 12px);
+    width: calc(50% - 6px);
+    background: var(--primary);
+    border-radius: 10px;
+    z-index: 1;
+    transition: var(--transition-smooth);
+}
+
+/* --- Smooth Input Layout Fields --- */
+.input-group {
+    margin-bottom: 18px;
+    position: relative;
+    opacity: 1;
+    transform: translateY(0);
+    transition: var(--transition-smooth);
+}
+
+.input-group.hidden {
+    display: none;
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+/* Gender Input Group */
+#group-gender {
+    margin-bottom: 20px;
+}
+
+#group-gender label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+#group-gender .input-wrapper {
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 0 12px;
+    transition: 0.3s;
+}
+
+#group-gender .input-wrapper:hover,
+#group-gender .input-wrapper:focus-within {
+    border-color: #ff4d6d;
+    box-shadow: 0 0 8px rgba(255,77,109,0.3);
+}
+
+#group-gender .input-wrapper i {
+    color: #ff4d6d;
+    margin-right: 10px;
+    font-size: 18px;
+}
+
+#group-gender select {
+    width: 100%;
+    padding: 14px 10px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#group-gender select option {
+    background: #1f2937;
+    color: #ffffff;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-main);
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #a0aec0;
+    transition: var(--transition-smooth);
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 12px 16px 12px 42px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    outline: none;
+    font-size: 14px;
+    background: #f8fafc;
+    transition: var(--transition-smooth);
+}
+
+.input-wrapper input:focus {
+    border-color: var(--primary);
+    background: white; 
+    box-shadow: 0 0 0 4px rgba(233, 30, 99, 0.1);
+}
+
+.input-wrapper input:focus + i {
+    color: var(--primary);
+}
+
+/* --- Verification Module --- */
+.aadhaar-container {
+    display: flex;
+    gap: 10px;
+}
+
+.aadhaar-container input {
+    flex: 1;
+}
+
+.verify-btn {
+    background: var(--secondary);
+    color: white;
+    border: none;
+    padding: 0 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+    white-space: nowrap;
+}
+
+.verify-btn:hover {
+    background: var(--secondary-dark);
+}
+
+.verify-btn.verified {
+    background: var(--success);
+    cursor: default;
+}
+
+/* --- Extra Form Option Row --- */
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+    font-size: 14px;
+}
+
+.options label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    color: var(--text-main);
+}
+
+.options input[type="checkbox"] {
+    accent-color: var(--primary);
+}
+
+.options a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition-smooth);
+}
+
+.options a:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+/* --- Action Control Buttons --- */
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    background: var(--primary);
+    box-shadow: 0 4px 12px rgba(233, 30, 99, 0.2);
+    transition: var(--transition-smooth);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.submit-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(233, 30, 99, 0.3);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+.submit-btn:disabled {
+    opacity: 0.85;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.spinner {
+    display: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* --- Global Secure Full Screen Loading Screen Overlay --- */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(15, 15, 26, 0.95);
+    backdrop-filter: blur(12px);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease-in-out;
+    color: white;
+}
+
+.loading-overlay.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.loading-shield {
+    font-size: 65px;
+    color: var(--primary);
+    margin-bottom: 25px;
+    position: relative;
+    animation: pulseShield 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes pulseShield {
+    from { transform: scale(1); filter: drop-shadow(0 0 5px rgba(233, 30, 99, 0.4)); }
+    to { transform: scale(1.1); filter: drop-shadow(0 0 25px rgba(233, 30, 99, 0.8)); }
+}
+
+.loading-bar-container {
+    width: 280px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    margin-bottom: 15px;
+    overflow: hidden;
+    position: relative;
+}
+
+.loading-bar-progress {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.loading-status-text {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: #e2e8f0;
+    min-height: 22px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-shield">
+        <i class="fa-solid fa-shield-halved"></i>
+    </div>
+    <div class="loading-bar-container">
+        <div class="loading-bar-progress" id="loadingProgress"></div>
+    </div>
+    <p class="loading-status-text" id="loadingStatus">Initializing Secure Vault Connection...</p>
+</div>
+
+<div class="container" id="mainContainer">
+    <h2>Women Safety Portal</h2>
+    <p class="subtitle" id="form-subtitle">Access your secure defense panel</p>
+
+    <div class="tabs">
+        <div class="tab-indicator" id="indicator"></div>
+        <div class="tab active" onclick="switchForm('login')">Log In</div>
+        <div class="tab" onclick="switchForm('signup')">Sign Up</div>
+    </div>
+
+    <form id="authForm" onsubmit="handleSubmit(event)">
+        <div class="input-group hidden" id="group-name">
+            <label>Full Name</label>
+            <div class="input-wrapper">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" id="fullname" placeholder="Enter your full name">
+            </div>
+        </div>
+
+        <div class="input-group hidden" id="group-aadhaar">
+            <label>Identity Verification Number</label>
+            <div class="aadhaar-container">
+                <div class="input-wrapper" style="flex: 1;">
+                    <i class="fa-solid fa-id-card"></i>
+                    <input type="text" id="aadhaar" maxlength="12" placeholder="12-digit Verification ID" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                </div>
+                <button type="button" class="verify-btn" id="aadhaar-btn" onclick="triggerAadhaarVerification()">Verify ID</button>
+            </div>
+        </div>
+
+        <div class="input-group hidden" id="group-phone">
+            <label>Mobile Number</label>
+            <div class="input-wrapper">
+                <i class="fa-solid fa-phone"></i>
+                <input type="tel" id="phone" placeholder="Enter mobile number">
+            </div>
+        </div>
+
+        <div class="input-group" id="group-email">
+            <label>Email Address</label>
+            <div class="input-wrapper">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" id="email" placeholder="name@example.com" required>
+            </div>
+        </div>
+
+        <div class="input-group" id="group-pass">
+            <label>Password</label>
+            <div class="input-wrapper">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="password" placeholder="••••••••" required>
+            </div>
+        </div>
+
+        <div class="options" id="options-row">
+            <label>
+                <input type="checkbox"> Remember Me
+            </label>
+            <a href="#">Forgot Password?</a>
+        </div>
+        
+        <button type="submit" class="submit-btn" id="main-submit-btn">
+            <span class="spinner" id="btnSpinner"></span>
+            <span id="btnText">Secure Log In</span>
+        </button>
+    </form>
+</div>
+
+<script>
+let currentMode = 'login';
+let isAadhaarVerified = false;
+
+// Form Interface Component Splicer Switch
+function switchForm(mode) {
+    currentMode = mode;
+    const indicator = document.getElementById('indicator');
+    const subtitle = document.getElementById('form-subtitle');
+    const submitBtn = document.getElementById('main-submit-btn');
+    const btnText = document.getElementById('btnText');
+    
+    const nameGroup = document.getElementById('group-name');
+    const aadhaarGroup = document.getElementById('group-aadhaar');
+    const phoneGroup = document.getElementById('group-phone');
+    const optionsRow = document.getElementById('options-row');
+
+    if (mode === 'signup') {
+        indicator.style.left = 'calc(50% + 0px)';
+        document.querySelectorAll('.tab')[0].classList.remove('active');
+        document.querySelectorAll('.tab')[1].classList.add('active');
+        
+        subtitle.innerText = "Register your identity parameters securely";
+        btnText.innerText = "Create Account 🛡️";
+        submitBtn.style.background = 'var(--secondary)';
+        submitBtn.style.boxShadow = '0 4px 12px rgba(103, 58, 183, 0.2)';
+        
+        nameGroup.classList.remove('hidden');
+        aadhaarGroup.classList.remove('hidden');
+        phoneGroup.classList.remove('hidden');
+        optionsRow.style.display = 'none';
+
+        document.getElementById('fullname').required = true;
+        document.getElementById('aadhaar').required = true;
+        document.getElementById('phone').required = true;
+    } else {
+        indicator.style.left = '6px';
+        document.querySelectorAll('.tab')[1].classList.remove('active');
+        document.querySelectorAll('.tab')[0].classList.add('active');
+
+        subtitle.innerText = "Access your secure defense panel";
+        btnText.innerText = "Secure Log In";
+        submitBtn.style.background = 'var(--primary)';
+        submitBtn.style.boxShadow = '0 4px 12px rgba(233, 30, 99, 0.2)';
+
+        nameGroup.classList.add('hidden');
+        aadhaarGroup.classList.add('hidden');
+        phoneGroup.classList.add('hidden');
+        optionsRow.style.display = 'flex';
+
+        document.getElementById('fullname').required = false;
+        document.getElementById('aadhaar').required = false;
+        document.getElementById('phone').required = false;
+    }
+}
+
+// Simulated Identification Verification Engine
+function triggerAadhaarVerification() {
+    const aadhaarInput = document.getElementById('aadhaar');
+    const verifyBtn = document.getElementById('aadhaar-btn');
+
+    if (aadhaarInput.value.length !== 12) {
+        alert("Please specify a valid 12-digit identification sequence mapping identifier.");
+        return;
+    }
+
+    verifyBtn.innerText = "Connecting...";
+    verifyBtn.disabled = true;
+
+    setTimeout(() => {
+        const mockOTP = prompt("🔒 SECURE GATEWAY:\nAn official verification OTP code has been dispatched to your registered cellular terminal. Enter code:");
+        
+        if (mockOTP && mockOTP.trim().length > 0) {
+            isAadhaarVerified = true;
+            verifyBtn.innerText = "Verified ✓";
+            verifyBtn.className = "verify-btn verified";
+            aadhaarInput.disabled = true;
+            alert("✅ Verification Complete: Identity attributes parsed successfully from secure data channels.");
+        } else {
+            verifyBtn.innerText = "Verify ID";
+            verifyBtn.disabled = false;
+            alert("❌ Handshake failure: Operational verification timed out or code match aborted.");
+        }
+    }, 1500);
+}
+
+// Universal submit transaction interceptor with system transition routing
+function handleSubmit(event) {
+    event.preventDefault();
+
+    const submitBtn = document.getElementById('main-submit-btn');
+    const btnSpinner = document.getElementById('btnSpinner');
+    const btnText = document.getElementById('btnText');
+    const mainContainer = document.getElementById('mainContainer');
+    
+    const overlay = document.getElementById('loadingOverlay');
+    const progress = document.getElementById('loadingProgress');
+    const statusText = document.getElementById('loadingStatus');
+
+    if (currentMode === 'signup' && !isAadhaarVerified) {
+        alert("⚠️ CRITICAL REJECTION:\nAccount compilation parameters require a valid verified identification linkage token.");
+        return;
+    }
+
+    // Phase 1: Button Loading state trigger
+    submitBtn.disabled = true;
+    btnSpinner.style.display = 'inline-block';
+    btnText.innerText = currentMode === 'login' ? "Verifying..." : "Registering...";
+    
+    // Phase 2: Fade form and deploy full-screen loading layer
+    setTimeout(() => {
+        mainContainer.style.opacity = '0';
+        mainContainer.style.transform = 'scale(0.9)';
+        overlay.classList.add('visible');
+        
+        // Execute prolonged step-by-step loading animation metrics
+        executeExtendedLoadingSequence((targetUrl) => {
+            window.location.href = targetUrl;
+        });
+
+    }, 1000);
+}
+
+// Multi-stage loading parameter controller for complex transitions
+function executeExtendedLoadingSequence(onComplete) {
+    const progress = document.getElementById('loadingProgress');
+    const statusText = document.getElementById('loadingStatus');
+    
+    // Standard target path mapped securely with correct directory routing pointers
+    const destinationPath = "http://127.0.0.1:5500/frontend/index.html";
+
+    const steps = [
+        { percentage: 15, message: "Establishing handshake protocols..." },
+        { percentage: 35, message: "Validating SSL credentials and encryption keys..." },
+        { percentage: 60, message: "Parsing secure identity attributes..." },
+        { percentage: 85, message: "Opening terminal gateway dashboard..." },
+        { percentage: 100, message: "Access Granted. Redirecting..." }
+    ];
+
+    steps.forEach((step, index) => {
+        setTimeout(() => {
+            progress.style.width = `${step.percentage}%`;
+            statusText.innerText = step.message;
+            
+            // Final step completion callback dispatcher
+            if (index === steps.length - 1) {
+                setTimeout(() => {
+                    onComplete(destinationPath);
+                }, 800);
+            }
+        }, (index + 1) * 800); // Triggers every 800ms intervals natively
+    });
+}
+</script>
+
+</body>
+</html>

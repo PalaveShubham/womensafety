@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>User Profile</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    margin: 0;
+    padding: 0;
+}
+
+/* Profile Card Base and Animation */
+.profile{
+    width: 450px;
+    margin: 50px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+h2{
+    text-align: center;
+    color: #e91e63;
+    margin-bottom: 20px;
+}
+
+/* List Item Base and Staggered Animation */
+p{
+    padding: 12px 10px;
+    border-bottom: 1px solid #ddd;
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 24px;
+    
+    opacity: 0;
+    transform: translateX(-10px);
+    animation: fadeInRight 0.4s ease-out forwards;
+}
+
+/* Staggering the row animations */
+p:nth-child(2) { animation-delay: 0.1s; }
+p:nth-child(3) { animation-delay: 0.2s; }
+p:nth-child(4) { animation-delay: 0.3s; }
+p:nth-child(5) { animation-delay: 0.4s; }
+p:nth-child(6) { animation-delay: 0.5s; }
+
+/* Input Styling for Edit Mode */
+.edit-input {
+    width: 60%;
+    padding: 4px 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+/* Button Styling */
+.btn-container {
+    text-align: center;
+    margin-top: 20px;
+    opacity: 0;
+    animation: fadeInUp 0.4s ease-out 0.6s forwards;
+}
+
+.action-btn {
+    background: #e91e63;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.action-btn:hover {
+    background: #c2185b;
+}
+
+/* Keyframe Animations */
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInRight {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="profile">
+
+<h2>👤 User Profile</h2>
+
+<p><b>Full Name:</b> <span id="fullname"></span></p>
+
+<p><b>Aadhaar Number:</b> <span id="aadhaar"></span></p>
+
+<p><b>Mobile Number:</b> <span id="phone"></span></p>
+
+<p><b>Email Address:</b> <span id="email"></span></p>
+
+<p><b>Password:</b> <span id="password"></span></p>
+
+<div class="btn-container">
+    <button id="editBtn" class="action-btn" onclick="toggleEdit()">Edit Profile</button>
+</div>
+
+</div>
+
+<script>
+// Track whether the page is in edit mode
+let isEditing = false;
+
+// List of keys corresponding to the IDs in HTML
+const fields = ["fullname", "aadhaar", "phone", "email", "password"];
+
+// Load initial data from localStorage
+function loadProfileData() {
+    fields.forEach(field => {
+        const span = document.getElementById(field);
+        const value = localStorage.getItem(field) || "";
+        
+        if (field === "password" && value) {
+            span.innerText = "•".repeat(value.length);
+        } else if (field === "aadhaar" && !value) {
+            span.innerText = "[Aadhaar Redacted]";
+        } else {
+            span.innerText = value || "N/A";
+        }
+    });
+}
+
+function toggleEdit() {
+    const button = document.getElementById("editBtn");
+    
+    if (!isEditing) {
+        // Switch to EDIT mode
+        fields.forEach(field => {
+            const span = document.getElementById(field);
+            // Get raw value from localStorage so users don't edit the masked password symbols
+            const rawValue = localStorage.getItem(field) || "";
+            
+            // Replace span text with an input field
+            span.innerHTML = `<input type="${field === 'password' ? 'password' : 'text'}" id="input-${field}" class="edit-input" value="${rawValue}">`;
+        });
+        
+        button.innerText = "Save Changes";
+        isEditing = true;
+    } else {
+        // Switch to SAVE mode
+        fields.forEach(field => {
+            const inputVal = document.getElementById(`input-${field}`).value;
+            // Update localStorage with new input values
+            localStorage.setItem(field, inputVal);
+        });
+        
+        button.innerText = "Edit Profile";
+        isEditing = false;
+        
+        // Refresh the displayed text and trigger a clean re-render
+        loadProfileData();
+    }
+}
+
+// Run on page load
+loadProfileData();
+</script>
+
+</body>
+</html>
